@@ -11,10 +11,12 @@ export default function AirportMap() {
         style={{
           width: '100%',
           height: '100vh',
+          position: 'relative',
         }}
-      />
-      {/* <div ref={overlayRef}>Hellloooo</div> */}
-      <AirportPopup overlayRef={overlayRef} />
+      >
+        <div ref={overlayRef} />
+        <AirportPopup overlayRef={overlayRef} />
+      </div>
     </>
   );
 }

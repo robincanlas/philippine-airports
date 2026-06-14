@@ -1,15 +1,16 @@
 import { useEffect, useRef } from 'react';
-import Feature from 'ol/Feature';
+import Feature, { type FeatureLike } from 'ol/Feature';
 
 import Map from 'ol/Map';
 import View from 'ol/View';
+import Overlay from 'ol/Overlay';
 
 import OSM from 'ol/source/OSM';
 import TileLayer from 'ol/layer/Tile';
 
 import { fromLonLat, transformExtent } from 'ol/proj';
 import { createAirportLayer } from '../components/Map/AirportLayer';
-import Overlay from 'ol/Overlay';
+import { usePopup } from '../context/PopupContext';
 
 const philippinesExtent = transformExtent(
   [116.8, 4.5, 126.8, 21.5],
@@ -20,6 +21,7 @@ const philippinesExtent = transformExtent(
 export function useMap() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const overlayRef = useRef<HTMLDivElement | null>(null);
+  const { setSelectedFeature } = usePopup();
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -65,23 +67,26 @@ export function useMap() {
     });
 
     const clickListener = map.on('singleclick', (event) => {
-      const feature = map.forEachFeatureAtPixel(
+      const clickedFeature: FeatureLike | undefined = map.forEachFeatureAtPixel(
         event.pixel,
         (f) => f
       );
-      if (feature) {
+
+      if (clickedFeature) {
+        overlayRef.current!.style.display = 'block';
         overlay.setPosition(event.coordinate);
-        console.log(feature.get('name'));
-        console.log(feature.get('region'));
+        setSelectedFeature(clickedFeature as Feature);
       } else {
+        overlayRef.current!.style.display = 'none';
         overlay.setPosition(undefined);
+        setSelectedFeature(null);
       }
     });
 
     const pointermoveListener = map.on('pointermove', (event) => {
       let hit = false;
 
-      map.forEachFeatureAtPixel(event.pixel, (feature, layer) => {
+      map.forEachFeatureAtPixel(event.pixel, (_feature, layer) => {
         if (layer?.get('isAirport')) {
           hit = true;
         }
@@ -93,8 +98,8 @@ export function useMap() {
     });
 
     return () => {
-      map.un('pointermove', pointermoveListener);
-      map.un('singleclick', clickListener);
+      map.un('pointermove', pointermoveListener as unknown as (event: any) => void);
+      map.un('singleclick', clickListener as unknown as (event: any) => void);
       map.dispose();
     };
   }, []);

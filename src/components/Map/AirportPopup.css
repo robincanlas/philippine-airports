@@ -30,3 +30,36 @@
   left: 48px;
   margin-left: -11px;
 }
+.ol-popup-closer {
+  text-decoration: none;
+  position: absolute;
+  top: 2px;
+  right: 8px;
+  color: black;
+}
+.ol-popup-closer:after {
+  content: "✖";
+}
+/* 3. Popup Heading Styling */
+.ol-popup h2 {
+  font-size: 1.5rem; /* Noticeably smaller than standard h2 (2rem) for dense spaces */
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+  margin-top: 0; /* Remove top margin since container padding handles it */
+  margin-bottom: 0.5rem; /* Bring content tight underneath the title */
+  text-wrap: balance; /* Keep title lines visually even */
+}
+
+/* 4. Popup Paragraph Styling */
+.ol-popup p {
+  font-size: 0.9375rem; /* slightly smaller body size (~15px) for scannability */
+  line-height: 1.5; /* Slightly tighter line height to save vertical space */
+  color: #475569; /* Soft gray for lower visual hierarchy against headings */
+  margin-top: 0;
+  margin-bottom: 1.5rem; /* Creates clean space before the action buttons */
+  
+  /* Strict line control tailored to standard modal widths */
+  max-width: 45ch; 
+  text-wrap: pretty; /* Prevents awkward single-word orphans at the end */
+}

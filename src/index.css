@@ -6,3 +6,46 @@ body {
 * {
   box-sizing: border-box;
 }
+
+/* 1. Global Typography Foundation */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6; /* Optimal readability for body text */
+  color: #1a1a1a;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased; /* Crisper text rendering */
+}
+
+/* 2. Unified Heading Reset & Styles */
+h1, h2, h3, h4, h5, h6 {
+  color: #111111;
+  font-weight: 700;
+  line-height: 1.25; /* Tighter line height for large text */
+  margin-top: 2rem; /* More space above a heading to separate sections */
+  margin-bottom: 0.75rem; /* Less space below to keep it close to its paragraph */
+  text-wrap: balance; /* Modern CSS: prevents awkward single-word line wraps */
+}
+
+/* Proportional Type Scale (Rem units scale with browser settings) */
+h1 { font-size: 2.5rem; }   /* 40px */
+h2 { font-size: 2rem; }     /* 32px */
+h3 { font-size: 1.75rem; }  /* 28px */
+h4 { font-size: 1.5rem; }   /* 24px */
+h5 { font-size: 1.25rem; }  /* 20px */
+h6 { font-size: 1rem; }     /* 16px (same as body, but bold) */
+
+/* 3. Paragraph Styles */
+p {
+  font-size: 1rem; /* 16px */
+  margin-top: 0;
+  margin-bottom: 1.25rem; /* Clean vertical grid spacing between blocks */
+  max-width: 65ch; /* Crucial: Limits line length to ~65 characters for reading comfort */
+  text-wrap: pretty; /* Modern CSS: avoids typographic orphans at the end of paragraphs */
+}
+
+/* 4. Advanced: Contextual Spacing (The "Lobotomized Owl" or Flow Pattern) */
+/* If a paragraph immediately follows a heading, reduce the top margin slightly */
+h1 + p, h2 + p, h3 + p {
+  margin-top: 0.25rem;
+}

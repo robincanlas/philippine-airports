@@ -20,9 +20,10 @@ export default {
   icon: new Style({
     image: new Icon({
       src: '/icons/airplane2.svg',
-      scale: 1.2,
+      scale: 1,
       anchor: [0.5, 0.5],
-      opacity: 1
+      opacity: 1,
+      rotation: 200
     })
   })
 }
