@@ -2,9 +2,10 @@ import GeoJSON from 'ol/format/GeoJSON';
 import VectorSource from 'ol/source/Vector';
 import VectorLayer from 'ol/layer/Vector';
 import AirportStyle from './AirportStyle';
+import config from '../../config';
 
 export async function createAirportLayer() {
-  const response = await fetch('/airports-philippines.geojson');
+  const response = await fetch(`${config.baseUrl}/airports-philippines.geojson`);
 
   const geojson = await response.json();
 
